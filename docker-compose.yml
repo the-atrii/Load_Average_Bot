@@ -1,0 +1,15 @@
+version: '3.3'
+
+services:
+  pulsator_bot:
+    container_name: "pulsator_bot"
+    restart: always
+    build:
+      context: .
+    volumes:
+      - .:/app/pulsator_bot
+    networks:
+      - pulsator_bot_net
+
+networks:
+  pulsator_bot_net:
