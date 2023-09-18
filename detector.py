@@ -1,18 +1,29 @@
+import logging
+import time
 from telegram import Update
 from telegram.ext import Updater, CommandHandler, CallbackContext
 import psutil
-import time
+
+logging.basicConfig(
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO
+)
+
+logger = logging.getLogger(__name__)
 
 updater = Updater(token='', use_context=True)
 
 def state(update: Update, context: CallbackContext) -> None:
+    """Send a message when the command /state is issued."""
     load_avg = psutil.getloadavg()[0]
     update.message.reply_text(f'Load average: {load_avg}')
 
 def error(update: Update, context: CallbackContext) -> None:
+    """Log Errors caused by Updates."""
     logger.warning('Update "%s" caused error "%s"', update, context.error)
 
+
 def main() -> None:
+    """Start the bot."""
     dispatcher = updater.dispatcher
 
     dispatcher.add_handler(CommandHandler("state", state))
