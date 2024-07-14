@@ -10,7 +10,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-updater = Updater(token='6661621063:AAEJp-Cu5w1Wrn0rkKVGvT3RSbNReKORgdE', use_context=True)
+updater = Updater(token='', use_context=True)
 
 def state(update: Update, context: CallbackContext) -> None:
     """Send a message when the command /state is issued."""
